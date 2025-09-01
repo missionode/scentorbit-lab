@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ScentOrbit Lab</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script>
+    window.tailwind = window.tailwind || {}
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81'}
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="icon" href="https://picsum.photos/seed/scentorbit/64/64">
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <div id="app" class="min-h-screen flex flex-col">
+    <header class="border-b border-slate-200 bg-white">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-brand-600 text-white grid place-items-center text-xl font-bold">S</div>
+          <div>
+            <h1 class="text-xl font-semibold" id="brandName"></h1>
+            <p class="text-sm text-slate-500" id="brandTag"></p>
+          </div>
+        </div>
+        <nav class="flex flex-wrap gap-2" id="nav">
+          <a href="#designer" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Designer</a>
+          <a href="#organ" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Organ</a>
+          <a href="#confirm" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Bulk Calc</a>
+          <a href="#preferences" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Preferences</a>
+          <a href="#help" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Help</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section id="view-designer" class="max-w-7xl mx-auto px-4 py-6 hidden">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="md:col-span-1">
+            <div class="p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <h2 class="text-lg font-semibold mb-3" id="labelOrganPicker"></h2>
+              <div class="flex gap-2 mb-2">
+                <input id="filterText" placeholder="Search…" class="flex-1 px-3 py-2 rounded-lg border border-slate-200">
+                <select id="filterFamily" class="px-3 py-2 rounded-lg border border-slate-200"></select>
+              </div>
+              <div class="flex gap-2 mb-4">
+                <select id="filterRole" class="flex-1 px-3 py-2 rounded-lg border border-slate-200">
+                  <option value="">All roles</option>
+                  <option value="Top">Top</option>
+                  <option value="Heart">Heart</option>
+                  <option value="Base">Base</option>
+                </select>
+                <button id="btnClearFilters" class="px-3 py-2 rounded-lg border border-slate-200">Clear</button>
+              </div>
+              <div id="pickerList" class="space-y-2 max-h-[60vh] overflow-auto"></div>
+            </div>
+            <div class="mt-6 p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <h3 class="font-semibold mb-2" id="labelSuggestions"></h3>
+              <div id="suggestions" class="flex flex-wrap gap-2 text-sm"></div>
+            </div>
+          </div>
+          <div class="md:col-span-2">
+            <div class="p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-lg font-semibold" id="labelFormulation"></h2>
+                <div class="flex gap-2">
+                  <button id="btnSaveFormula" class="px-3 py-2 rounded-lg border border-slate-200">Save</button>
+                  <button id="btnLoadFormula" class="px-3 py-2 rounded-lg border border-slate-200">Load</button>
+                  <button id="btnClearFormula" class="px-3 py-2 rounded-lg border border-slate-200">Clear</button>
+                </div>
+              </div>
+              <div class="overflow-auto">
+                <table class="w-full text-sm">
+                  <thead>
+                    <tr class="border-b">
+                      <th class="text-left py-2">Ingredient</th>
+                      <th class="text-right py-2">Drops</th>
+                      <th class="text-right py-2">ml</th>
+                      <th class="text-right py-2">g</th>
+                      <th class="text-right py-2">%</th>
+                      <th class="text-left py-2">Role</th>
+                      <th class="text-left py-2">Family</th>
+                      <th class="text-right py-2">IFRA</th>
+                      <th class="py-2"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="formulaBody"></tbody>
+                  <tfoot class="border-t">
+                    <tr>
+                      <td class="py-2 font-medium">Totals</td>
+                      <td class="text-right py-2" id="totalDrops"></td>
+                      <td class="text-right py-2" id="totalMl"></td>
+                      <td class="text-right py-2" id="totalG"></td>
+                      <td class="text-right py-2" id="totalPct"></td>
+                      <td colspan="4"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4 mt-6">
+              <div class="p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-semibold mb-2" id="labelTHB"></h3>
+                <div id="thbBars" class="space-y-2"></div>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-semibold mb-2" id="labelCoverage"></h3>
+                <div id="coverageCloud" class="flex flex-wrap gap-2"></div>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-semibold mb-2" id="labelCostIfra"></h3>
+                <div class="space-y-1 text-sm">
+                  <div class="flex justify-between"><span>Est. cost/100 ml</span><span id="estCost100"></span></div>
+                  <div class="flex justify-between"><span>IFRA status</span><span id="ifraStatus"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-organ" class="max-w-7xl mx-auto px-4 py-6 hidden">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="md:col-span-1">
+            <div class="p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <h2 class="text-lg font-semibold mb-3" id="labelWheelBrowser"></h2>
+              <div id="wheelFamilies" class="flex flex-wrap gap-2 mb-3"></div>
+              <div id="wheelSubs" class="flex flex-wrap gap-2 mb-3"></div>
+              <div id="wheelItems" class="grid gap-2"></div>
+              <div class="mt-4">
+                <input id="customName" placeholder="Custom material name" class="w-full px-3 py-2 rounded-lg border border-slate-200 mb-2">
+                <button id="btnAddCustom" class="w-full px-3 py-2 rounded-lg border border-slate-200">Add to Organ</button>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-2">
+            <div class="p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-lg font-semibold" id="labelMyOrgan"></h2>
+                <div class="flex gap-2">
+                  <button id="btnExportOrgan" class="px-3 py-2 rounded-lg border border-slate-200">Export</button>
+                  <label class="px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
+                    <input type="file" id="importOrgan" class="hidden" accept="application/json">
+                    Import
+                  </label>
+                  <button id="btnClearOrgan" class="px-3 py-2 rounded-lg border border-slate-200">Clear</button>
+                </div>
+              </div>
+              <div class="overflow-auto">
+                <table class="w-full text-sm">
+                  <thead>
+                    <tr class="border-b">
+                      <th class="text-left py-2">Name</th>
+                      <th class="text-left py-2">Family</th>
+                      <th class="text-left py-2">Sub</th>
+                      <th class="text-left py-2">Role</th>
+                      <th class="text-right py-2">Drop ml</th>
+                      <th class="text-right py-2">Density</th>
+                      <th class="text-right py-2">Cost/kg</th>
+                      <th class="text-right py-2">IFRA%</th>
+                      <th class="py-2"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="organBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-confirm" class="max-w-5xl mx-auto px-4 py-6 hidden">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-semibold mb-3" id="labelBulkInputs"></h2>
+            <div class="space-y-3">
+              <label class="block">
+                <span class="text-sm">Batch size (ml)</span>
+                <input id="batchMl" type="number" value="1000" class="w-full px-3 py-2 rounded-lg border border-slate-200">
+              </label>
+              <label class="block">
+                <span class="text-sm">Fragrance concentration %</span>
+                <select id="strength" class="w-full px-3 py-2 rounded-lg border border-slate-200"></select>
+              </label>
+              <label class="block">
+                <span class="text-sm">Overage %</span>
+                <input id="overage" type="number" value="3" class="w-full px-3 py-2 rounded-lg border border-slate-200">
+              </label>
+              <label class="block">
+                <span class="text-sm">Water phase ml (optional)</span>
+                <input id="waterMl" type="number" value="0" class="w-full px-3 py-2 rounded-lg border border-slate-200">
+              </label>
+              <button id="btnCalcBulk" class="w-full px-3 py-2 rounded-lg border border-slate-200">Calculate</button>
+              <div class="flex gap-2">
+                <button id="btnExportBulk" class="flex-1 px-3 py-2 rounded-lg border border-slate-200">Export CSV</button>
+                <button id="btnPrintBulk" class="flex-1 px-3 py-2 rounded-lg border border-slate-200">Print</button>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-2 p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-semibold mb-3" id="labelBulkOut"></h2>
+            <div class="overflow-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b">
+                    <th class="text-left py-2">Ingredient</th>
+                    <th class="text-right py-2">%</th>
+                    <th class="text-right py-2">g</th>
+                    <th class="text-right py-2">ml</th>
+                    <th class="text-right py-2">IFRA OK</th>
+                    <th class="text-right py-2">Cost</th>
+                  </tr>
+                </thead>
+                <tbody id="bulkBody"></tbody>
+                <tfoot class="border-t">
+                  <tr>
+                    <td class="py-2 font-medium">Totals</td>
+                    <td class="text-right py-2" id="bulkPct"></td>
+                    <td class="text-right py-2" id="bulkG"></td>
+                    <td class="text-right py-2" id="bulkMl"></td>
+                    <td></td>
+                    <td class="text-right py-2" id="bulkCost"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4 mt-4 text-sm">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex justify-between"><span>Alcohol ml</span><span id="outAlcoholMl"></span></div>
+                <div class="flex justify-between"><span>Water ml</span><span id="outWaterMl"></span></div>
+                <div class="flex justify-between"><span>Fragrance ml</span><span id="outFragMl"></span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex justify-between"><span>Alcohol g</span><span id="outAlcoholG"></span></div>
+                <div class="flex justify-between"><span>Water g</span><span id="outWaterG"></span></div>
+                <div class="flex justify-between"><span>Fragrance g</span><span id="outFragG"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-preferences" class="max-w-4xl mx-auto px-4 py-6 hidden">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-semibold mb-3">Preferences</h2>
+            <label class="flex items-center gap-2 mb-3">
+              <input id="autoSave" type="checkbox" class="size-4 rounded border-slate-300">
+              <span>Auto-save</span>
+            </label>
+            <div class="space-y-2">
+              <button id="btnExportAll" class="w-full px-3 py-2 rounded-lg border border-slate-200">Export All (JSON)</button>
+              <label class="w-full px-3 py-2 rounded-lg border border-slate-200 cursor-pointer grid place-items-center">
+                <input id="importAll" type="file" class="hidden" accept="application/json">
+                Import All (JSON)
+              </label>
+              <button id="btnForgetBackup" class="w-full px-3 py-2 rounded-lg border border-slate-200">Forget backup file</button>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-semibold mb-3">About</h2>
+            <p class="text-sm text-slate-600">Local-only app. Data lives in your browser storage. Use Export regularly.</p>
+            <img src="https://picsum.photos/seed/wheel/640/320" alt="" class="rounded-xl mt-3 border border-slate-200">
+          </div>
+        </div>
+      </section>
+
+      <section id="view-help" class="max-w-3xl mx-auto px-4 py-8 hidden">
+        <article class="prose max-w-none">
+          <h2>Help</h2>
+          <h3>Workflow</h3>
+          <ol>
+            <li>Go to Organ. Browse the Fragrance Wheel and add materials to your organ. Set role, density, drop size, cost, allergens, and IFRA caps.</li>
+            <li>Open Designer. Add drops per material. Watch Top/Heart/Base balance, family coverage, cost, and IFRA status update live.</li>
+            <li>Confirm to Bulk Calc. Pick strength, batch size, and overage. Export CSV or print.</li>
+          </ol>
+          <h3>Math</h3>
+          <p>ml = drops × drop_ml. g = ml × density. % = g / total_g × 100. IFRA check compares each ingredient’s finished-product percentage to its cap.</p>
+          <h3>Notes</h3>
+          <ul>
+            <li>When densities are unknown, use a close analog or the default 0.95 g/ml.</li>
+            <li>IFRA caps are per category. Enter the % cap for your target product category.</li>
+            <li>Export often. Import to restore or share.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 py-4 text-sm text-slate-500">
+        <span id="footerBrand"></span> · <span id="footerTag"></span>
+      </div>
+    </footer>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>

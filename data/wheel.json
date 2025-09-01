@@ -1,0 +1,20 @@
+{
+  "order": ["Citrus","Green","Water","Ozonic","Aromatic","Fougère","Woods","Mossy Woods","Dry Woods","Woody Oriental","Oriental","Soft Oriental","Floral Oriental","Soft Floral","Floral","Fruity","Gourmand"],
+  "families": [
+    {"name":"Citrus","subfamilies":[{"name":"Citrus","examples":["Bergamot","Lemon","Grapefruit","Sweet Orange","Mandarin","Yuzu"]},{"name":"Aromatic Citrus","examples":["Petitgrain","Lime","Citron","Lemongrass","Litsea Cubeba"]}]},
+    {"name":"Green","subfamilies":[{"name":"Leafy Green","examples":["Galbanum","Violet Leaf","Stemone","cis-3-Hexenol","cis-3-Hexenyl Acetate"]},{"name":"Herbal","examples":["Basil","Clary Sage","Marjoram","Tarragon"]}]},
+    {"name":"Water","subfamilies":[{"name":"Marine","examples":["Calone","Melonal","Floralozone"]},{"name":"Aqueous","examples":["Cyclamen Aldehyde","Dihydromyrcenol"]}]},
+    {"name":"Ozonic","subfamilies":[{"name":"Ozonic Fresh","examples":["Aldehyde C-12 MNA","Allyl Amyl Glycolate"]}]},
+    {"name":"Aromatic","subfamilies":[{"name":"Aromatic Herbs","examples":["Lavender","Rosemary","Thyme","Eucalyptus Radiata"]},{"name":"Spicy Aromatic","examples":["Black Pepper","Cardamom","Coriander Seed"]}]},
+    {"name":"Fougère","subfamilies":[{"name":"Classic Fougère","examples":["Lavender","Coumarin","Oakmoss","Tonka Bean"]},{"name":"Fresh Fougère","examples":["Lavandin","Dihydromyrcenol","Hedione"]}]},
+    {"name":"Woods","subfamilies":[{"name":"Cedar","examples":["Virginia Cedarwood","Atlas Cedarwood","Iso E Super","Cedramber"]},{"name":"Sandal","examples":["Sandalwood","Sandalore","Javanol"]}]},
+    {"name":"Mossy Woods","subfamilies":[{"name":"Chypre","examples":["Oakmoss","Patchouli","Labdanum","Bergamot"]},{"name":"Earthy","examples":["Vetiver","Geosmin (trace)","Cashmeran"]}]},
+    {"name":"Dry Woods","subfamilies":[{"name":"Dry Amber Woods","examples":["Ambroxan","Kephalis","Cedar Amber"]},{"name":"Smoky Woods","examples":["Guaiacwood","Birch Tar (trace)","Cade Oil (trace)"]}]},
+    {"name":"Woody Oriental","subfamilies":[{"name":"Resinous Woods","examples":["Olibanum","Opoponax","Elemi","Benzoin"]},{"name":"Oud","examples":["Agarwood Accord","Cypriol (Nagarmotha)"]}]},
+    {"name":"Oriental","subfamilies":[{"name":"Amber","examples":["Vanillin","Ethyl Vanillin","Labdanum","Ambroxan"]},{"name":"Spicy Oriental","examples":["Cinnamon","Clove (Eugenol)","Nutmeg"]}]},
+    {"name":"Soft Oriental","subfamilies":[{"name":"Soft Amber","examples":["Benzoin Siam","Tonka Bean","Musk Accord"]},{"name":"Powdery","examples":["Ionone Alpha","Methyl Ionone","Heliotropin"]}]},
+    {"name":"Floral Oriental","subfamilies":[{"name":"White Floral Amber","examples":["Jasmin Sambac","Orange Blossom","Tuberose","Ylang"]},{"name":"Honeyed Floral","examples":["Beeswax Absolute","Phenylacetic Acid (trace)"]}]},
+    {"name":"Soft Floral","subfamilies":[{"name":"Aldehydic Floral","examples":["Aldehyde C-11","Aldehyde C-12","Hedione"]},{"name":"Powdery Floral","examples":["Iris (Orris)","Violet","Heliotrope"]}]},
+    {"name":"Floral","subfamilies":[{"name":"Jasmine Rose","examples":["Jasmine","Rose","Hedione","Geraniol","Citronellol"]},{"name":"Muguet","examples":["Hydroxycitronellal","Lilial alt","Lyral alt"]}]},
+    {"name":"Fruity","subfamilies":[{"name":"Berry","examples":["Raspberry Ketone","Blackcurrant Bud (Cassis)","Strawberry"]},{"name":"Stone Fruit","examples":["Gamma Octalactone (Peach)","Apricot","Plum Accord"]}]},
+    {"name":"Gourmand","subfamilies":[{"name":"Edible","examples":["Ethyl Maltol","Caramel Accord","Chocolate Accord","Coconut"]},{"name":"Nutty","examples":["Hazelnut Accord","Praline Accord"]}]}]}

@@ -1,0 +1,18 @@
+{
+  "brand": {
+    "name": "ScentOrbit Lab",
+    "tagline": "Design by drops. Scale by science."
+  },
+  "labels": {
+    "organPicker": "Pick from Your Organ",
+    "suggestions": "Wheel-aware Suggestions",
+    "formulation": "Current Formulation",
+    "thb": "Top / Heart / Base Balance",
+    "coverage": "Wheel Coverage",
+    "costIfra": "Cost & IFRA",
+    "wheelBrowser": "Fragrance Wheel Browser",
+    "myOrgan": "My Organ",
+    "bulkInputs": "Bulk Calculator Inputs",
+    "bulkOut": "Bulk Output"
+  }
+}
